@@ -3,3 +3,6 @@
 out/
 bin/
 .vscode/
+# Temporary CSV test files
+/input.csv
+/large-input.csv
