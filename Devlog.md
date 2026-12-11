@@ -17,3 +17,13 @@ One issue I encountered was that I accidentally initialized Git in my home direc
 I also encountered a compilation error caused by invalid formatting tags in my Java code. After removing them, I was able to compile and run the program successfully. I tested the create command and received the expected output.
 
 I completed my first Git commit and verified that my working tree was clean. In the next session, I plan to implement the create command and the binary index file header.
+
+## Session 2
+
+### Beginning of Session
+
+My goal for this session is to implement the create
+command and the binary index file header. I plan to
+use RandomAccessFile in Java to create a 512-byte
+index file and store the magic number, root ID,
+and next available block ID.
