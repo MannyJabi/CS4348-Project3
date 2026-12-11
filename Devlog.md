@@ -56,3 +56,60 @@ Time: 10:20 PM
 My goal for this session is to implement the B-Tree node structure. Each node will contain a block ID, parent ID, number of keys, 19 keys, 19 values, and 20 child pointers.
 
 I also plan to implement methods for reading and writing nodes to the index file. I will make sure each node fits within a 512-byte block and follows the binary format required by the project specifications.
+
+### End of Session
+
+Date: December 10, 2026  
+Time: 10:30 PM
+
+During this session, I implemented the BTreeNode class with fields for the block ID, parent ID, number of keys, keys, values, and child pointers. I also implemented methods to determine whether a node is full or a leaf.
+
+I expanded the IndexFile class to support opening existing index files, validating headers, allocating new blocks, reading and writing nodes, and updating the header.
+
+I created a temporary TestNode class to test these methods. One issue I encountered was trying to execute the Java filename directly in Git Bash. I resolved this by compiling the source files and running the compiled class.
+
+I successfully stored and retrieved three key/value pairs. I also verified that the file size increased from 512 bytes to 1024 bytes and used the od command to confirm that the header and node metadata were correct.
+
+I learned how to use file offsets to access individual nodes without loading the entire B Tree into memory. All the tests for this session passed.
+
+In the next session, I plan to implement B-Tree insertion, root creation, and node splitting while following the three-node memory restriction.
+
+## Session 4
+
+### Beginning of Session
+
+Date: December 10, 2026  
+Time: 10: 32 PM
+
+My goal for this session is to implement the B-Tree insertion algorithm in BTree.java. I plan to implement root creation, sorted key insertion, and node splitting when a node reaches its maximum capacity of 19 keys.
+
+I will also connect the insert command in Main.java to the B-Tree implementation. I plan to test insertion with multiple keys and verify that the tree maintains its correct structure without exceeding the three-node memory restriction.
+
+### End of Session
+
+Date: December 10, 2026  
+Time: 10:45 PM
+
+During this session, I implemented the B-Tree insertion algorithm in BTree.java and connected the insert command to Main.java.
+
+I implemented root creation, sorted key insertion, node splitting, middle key promotion, and updating parent pointers. I used an iterative approach to follow the three-node memory restriction.
+
+One of the challenges was understanding how to split a full node containing 19 keys into two nodes containing nine keys each while promoting the middle key to the parent node.
+
+I tested basic insertion using three unsorted keys and verified that they were stored in sorted order. I then inserted 25 keys to test root splitting and verified the keys, values, and parent IDs.
+
+I also used a Bash loop to insert 250 keys into a larger index file. I redirected the output into a log file and used grep to verify that all 250 insertions were successful. I verified the binary header, node structure, key count, values, and parent pointers.
+
+I tested invalid inputs, missing arguments, and nonexistent index files. The program handled these errors correctly.
+
+In the next session, I plan to implement the search command to retrieve individual key/value pairs from the B-Tree.
+
+## Session 5
+
+### Beginning of Session
+
+Date: December 10, 2026  
+Time: 10:45 PM
+My goal for this session is to implement the B-Tree search algorithm. I plan to start at the root node and compare the requested key with the stored keys to determine which child node to visit.
+
+I will use an iterative approach to avoid keeping unnecessary nodes in memory. I also plan to test existing keys, nonexistent keys, empty index files, and invalid user inputs.
