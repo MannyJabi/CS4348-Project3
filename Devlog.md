@@ -213,3 +213,22 @@ My goal for this session is to perform final testing and prepare the project for
 I plan to review the project specifications and grading rubric, run the provided testing scripts, verify the binary index file structure, and review the Git commit history.
 
 I will also ensure that all required source files and development log entries are committed before creating the final ZIP file for submission.
+
+### End of Session
+
+Date: December 10, 2026
+Time: 11:14 PM
+
+During this session, I performed final testing of the project. I removed the previously compiled class files and successfully compiled all the Java source files again.
+
+I created a Bash launcher to simplify running the Java program from the command line. I encountered a warning related to Windows and Unix line endings, which I addressed by creating a .gitattributes file.
+
+I also created a README file containing instructions for compiling and executing the program.
+
+I performed integration testing by creating a new index file, inserting unsorted key/value pairs, searching for a key, printing the records, and extracting the records into a CSV file. All these manual tests passed.
+
+I also tested all five commands that require an existing index file against an invalid index file. Each command correctly displayed an error message.
+
+I could not locate the official testing script or C reference implementation in my project directory, so the official tests have not been performed.
+
+All six required commands have been implemented and manually tested. I am now preparing the Git repository for submission.
