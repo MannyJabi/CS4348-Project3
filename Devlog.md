@@ -113,3 +113,22 @@ Time: 10:45 PM
 My goal for this session is to implement the B-Tree search algorithm. I plan to start at the root node and compare the requested key with the stored keys to determine which child node to visit.
 
 I will use an iterative approach to avoid keeping unnecessary nodes in memory. I also plan to test existing keys, nonexistent keys, empty index files, and invalid user inputs.
+
+### End of Session
+
+Date: December 10, 2026
+Time: 10:54 PM
+
+During this session, I implemented the search method in BTree.java and connected the search command to Main.java.
+
+The search algorithm starts at the root node and compares the requested key with the keys stored in the current node. If the key is not found, the algorithm follows the appropriate child pointer.
+
+I used an iterative approach that only requires one node at a time, which helps satisfy the three-node memory restriction.
+
+I reused the index files from the previous session to test searching through different levels of the B-Tree. I also tested searching for keys in the larger index file containing 250 key/value pairs.
+
+I tested nonexistent keys, missing files, invalid integers, missing arguments, and empty index files. All the search tests passed successfully.
+
+During this session, I learned how to navigate a B-Tree using child pointers without loading the entire tree into memory.
+
+In the next session, I plan to implement the load command to read key/value pairs from a CSV file and insert them into the B-Tree.
