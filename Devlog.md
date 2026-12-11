@@ -46,3 +46,13 @@ During this session, I learned how Java handles binary files and stores 8-byte i
 
 For the next session, I plan to implement the B-Tree node structure and understand how keys, values, and child pointers are stored within each node.
 
+## Session 3
+
+### Beginning of Session
+
+Date: December 10, 2026  
+Time: 10:20 PM
+
+My goal for this session is to implement the B-Tree node structure. Each node will contain a block ID, parent ID, number of keys, 19 keys, 19 values, and 20 child pointers.
+
+I also plan to implement methods for reading and writing nodes to the index file. I will make sure each node fits within a 512-byte block and follows the binary format required by the project specifications.
