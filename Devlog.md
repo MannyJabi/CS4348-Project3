@@ -200,3 +200,16 @@ During testing, I encountered an issue where the diff command reported differenc
 I also tested missing files, missing arguments, and empty B-Trees.
 
 All six required commands have now been implemented. In the next session, I plan to perform final testing, review the project requirements, and prepare the repository for submission.
+
+## Session 8
+
+### Beginning of Session
+
+Date: December 10, 2026
+Time: 11:10PM
+
+My goal for this session is to perform final testing and prepare the project for submission.
+
+I plan to review the project specifications and grading rubric, run the provided testing scripts, verify the binary index file structure, and review the Git commit history.
+
+I will also ensure that all required source files and development log entries are committed before creating the final ZIP file for submission.
