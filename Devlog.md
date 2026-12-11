@@ -6,9 +6,15 @@ Name: Mansukh Singh
 
 ### Beginning of Session
 
+Date: December 10, 2026  
+Time: 7:05 PM
+
 My goal for this session is to understand the project requirements and set up the Java project using VS Code. I plan to implement the commandline structure and prepare the classes needed for the B-Tree.
 
 ### End of Session
+
+Date: December 10, 2026  
+Time: 7:42 PM
 
 I successfully set up my Java project in VS Code and created the four Java files needed for the project. I implemented a switch statement in Main.java to recognize all six required commands.
 
@@ -22,8 +28,7 @@ I completed my first Git commit and verified that my working tree was clean. In 
 
 ### Beginning of Session
 
-My goal for this session is to implement the create
-command and the binary index file header. I plan to
-use RandomAccessFile in Java to create a 512-byte
-index file and store the magic number, root ID,
-and next available block ID.
+Date: December 10, 2026  
+Time: 7:44 PM
+
+My goal for this session is to implement the create command and the binary index file header. I plan to use RandomAccessFile in Java to create a 512-byte index file and store the magic number, root ID, and next available block ID.
