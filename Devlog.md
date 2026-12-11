@@ -166,3 +166,18 @@ The program successfully loaded all 1,000 pairs, and I verified several keys thr
 During this session, I learned how to process large CSV files efficiently without loading the entire file into memory. All the load tests passed successfully.
 
 In the next session, I plan to implement the print and extract commands.
+
+## Session 7
+
+### Beginning of Session
+
+Date: December 10, 2026
+Time: 11:03 PM
+
+My goal for this session is to implement the print and extract commands.
+
+I plan to implement an in-order traversal of the B-Tree to retrieve all key/value pairs in sorted order while following the three-node memory restriction.
+
+The print command will display all key/value pairs in the terminal, and the extract command will save them to a CSV file.
+
+I also plan to test empty index files, large index files, missing files, and prevent the extract command from overwriting existing files.
