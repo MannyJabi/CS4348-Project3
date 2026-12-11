@@ -1,5 +1,6 @@
 
 import java.io.IOException;
+import java.io.Writer;
 
 public class BTree {
 
@@ -59,6 +60,7 @@ public class BTree {
             if (current.isLeaf()) {
 
                 for (int j = current.numKeys; j > i; j--) {
+
                     current.keys[j] = current.keys[j - 1];
                     current.values[j] = current.values[j - 1];
                 }
@@ -232,7 +234,6 @@ public class BTree {
 
             int i = 0;
 
-            // Find the position of the key
             while (i < current.numKeys && key > current.keys[i]) {
                 i++;
             }
@@ -256,5 +257,97 @@ public class BTree {
         }
 
         return null;
+    }
+
+    // Print all key/value pairs
+    public void print() throws IOException {
+
+        traverse(null);
+    }
+
+    // Extract all key/value pairs
+    public void extract(Writer writer) throws IOException {
+
+        traverse(writer);
+    }
+
+    // Traverse the B-Tree in sorted order
+    private void traverse(Writer writer) throws IOException {
+
+        long currentId = file.getRootId();
+
+        int position = 0;
+
+        while (currentId != 0) {
+
+            BTreeNode node = file.readNode(currentId);
+
+            // Visit the next child
+            if (!node.isLeaf() && position <= 2 * node.numKeys
+                    && position % 2 == 0) {
+
+                currentId = node.children[position / 2];
+
+                position = 0;
+
+                // Visit the next key/value pair
+            } else if (position <= 2 * node.numKeys) {
+
+                if (position % 2 == 1) {
+
+                    int index = position / 2;
+
+                    String pair = node.keys[index] + ","
+                            + node.values[index];
+
+                    if (writer == null) {
+
+                        System.out.println(pair);
+
+                    } else {
+
+                        writer.write(pair + "\n");
+                    }
+                }
+
+                position++;
+
+                // Return to the parent node
+            } else {
+
+                long parentId = node.parentId;
+
+                if (parentId == 0) {
+                    return;
+                }
+
+                long completedId = node.blockId;
+
+                node = null;
+
+                BTreeNode parent = file.readNode(parentId);
+
+                int childIndex = 0;
+
+                while (childIndex <= parent.numKeys
+                        && parent.children[childIndex] != completedId) {
+
+                    childIndex++;
+                }
+
+                if (childIndex > parent.numKeys) {
+
+                    throw new IOException("Invalid parent pointer.");
+                }
+
+                currentId = parentId;
+
+                position = 2 * childIndex + 1;
+
+                parent = null;
+            }
+
+            node = null;
+        }
     }
 }

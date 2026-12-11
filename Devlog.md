@@ -181,3 +181,22 @@ I plan to implement an in-order traversal of the B-Tree to retrieve all key/valu
 The print command will display all key/value pairs in the terminal, and the extract command will save them to a CSV file.
 
 I also plan to test empty index files, large index files, missing files, and prevent the extract command from overwriting existing files.
+
+### End of Session
+
+Date: December 10, 2026
+Time: 11:09PM
+
+During this session, I implemented the print and extract commands using an in-order B-Tree traversal.
+
+The traversal uses parent and child pointers instead of recursion to avoid keeping multiple unnecessary nodes in memory.
+
+I tested the print command using small and large index files. I also tested the extract command and implemented protection against overwriting existing files.
+
+I used output redirection to save the printed results into a CSV file. I used the wc command to verify the number of extracted records and the diff command to compare the original and generated files.
+
+During testing, I encountered an issue where the diff command reported differences even though the key/value pairs were identical. The issue was related to Windows and Unix line endings.
+
+I also tested missing files, missing arguments, and empty B-Trees.
+
+All six required commands have now been implemented. In the next session, I plan to perform final testing, review the project requirements, and prepare the repository for submission.

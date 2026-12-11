@@ -1,15 +1,21 @@
 
 import java.io.BufferedReader;
+import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileReader;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.nio.file.StandardOpenOption;
 
 public class Main {
 
     public static void main(String[] args) {
 
         if (args.length == 0) {
+
             System.out.println("Error: No command provided.");
+
             return;
         }
 
@@ -23,7 +29,9 @@ public class Main {
                 case "create":
 
                     if (args.length != 2) {
+
                         System.out.println("Usage: create <filename>");
+
                         return;
                     }
 
@@ -35,8 +43,10 @@ public class Main {
                 case "insert":
 
                     if (args.length != 4) {
+
                         System.out.println(
                                 "Usage: insert <filename> <key> <value>");
+
                         return;
                     }
 
@@ -59,8 +69,10 @@ public class Main {
                 case "search":
 
                     if (args.length != 3) {
+
                         System.out.println(
                                 "Usage: search <filename> <key>");
+
                         return;
                     }
 
@@ -73,8 +85,11 @@ public class Main {
                         Long result = tree.search(searchKey);
 
                         if (result == null) {
+
                             System.out.println("Error: Key not found.");
+
                         } else {
+
                             System.out.println(searchKey + "," + result);
                         }
                     }
@@ -85,8 +100,10 @@ public class Main {
                 case "load":
 
                     if (args.length != 3) {
+
                         System.out.println(
                                 "Usage: load <filename> <csvfile>");
+
                         return;
                     }
 
@@ -94,17 +111,38 @@ public class Main {
 
                     break;
 
-                // Print command
+                // Print all key/value pairs
                 case "print":
 
-                    System.out.println("Print command selected.");
+                    if (args.length != 2) {
+
+                        System.out.println(
+                                "Usage: print <filename>");
+
+                        return;
+                    }
+
+                    try (IndexFile file = new IndexFile(args[1])) {
+
+                        BTree tree = new BTree(file);
+
+                        tree.print();
+                    }
 
                     break;
 
-                // Extract command
+                // Extract all key/value pairs
                 case "extract":
 
-                    System.out.println("Extract command selected.");
+                    if (args.length != 3) {
+
+                        System.out.println(
+                                "Usage: extract <filename> <csvfile>");
+
+                        return;
+                    }
+
+                    extractCSV(args[1], args[2]);
 
                     break;
 
@@ -130,6 +168,7 @@ public class Main {
         File csvFile = new File(csvName);
 
         if (!csvFile.isFile()) {
+
             throw new IOException("CSV file does not exist.");
         }
 
@@ -158,6 +197,7 @@ public class Main {
 
                 // Check CSV format
                 if (parts.length != 2) {
+
                     throw new IOException(
                             "Invalid CSV format at line " + lineNumber);
                 }
@@ -183,6 +223,35 @@ public class Main {
 
             System.out.println(
                     count + " key/value pairs loaded successfully.");
+        }
+    }
+
+    // Extract key/value pairs to a new CSV file
+    private static void extractCSV(String indexName, String csvName)
+            throws IOException {
+
+        try (IndexFile file = new IndexFile(indexName)) {
+
+            File outputFile = new File(csvName);
+
+            // Prevent overwriting existing files
+            if (outputFile.exists()) {
+
+                throw new IOException("Output file already exists.");
+            }
+
+            try (BufferedWriter writer = Files.newBufferedWriter(
+                    Paths.get(csvName),
+                    StandardOpenOption.CREATE_NEW,
+                    StandardOpenOption.WRITE)) {
+
+                BTree tree = new BTree(file);
+
+                tree.extract(writer);
+            }
+
+            System.out.println(
+                    "Key/value pairs extracted successfully.");
         }
     }
 }
