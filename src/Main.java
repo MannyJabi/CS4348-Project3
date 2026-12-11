@@ -5,13 +5,12 @@ public class Main {
 
     public static void main(String[] args) {
 
-        // Check if the user entered a command
+        // Check if a command was provided
         if (args.length == 0) {
             System.out.println("Error: No command provided.");
             return;
         }
 
-        // Get the command
         String command = args[0];
 
         try {
@@ -22,7 +21,6 @@ public class Main {
                 // Create a new index file
                 case "create":
 
-                    // Check if a filename was provided
                     if (args.length != 2) {
                         System.out.println("Usage: create <filename>");
                         return;
@@ -33,7 +31,29 @@ public class Main {
 
                 // Insert a key and value
                 case "insert":
-                    System.out.println("Insert command selected.");
+
+                    if (args.length != 4) {
+                        System.out.println(
+                                "Usage: insert <filename> <key> <value>");
+                        return;
+                    }
+
+                    // Convert arguments into integers
+                    long key = Long.parseLong(args[2]);
+                    long value = Long.parseLong(args[3]);
+
+                    // Open the index file
+                    try (IndexFile file = new IndexFile(args[1])) {
+
+                        BTree tree = new BTree(file);
+
+                        // Insert the key and value
+                        tree.insert(key, value);
+
+                        System.out.println(
+                                "Key/value pair inserted successfully.");
+                    }
+
                     break;
 
                 // Search for a key
@@ -61,9 +81,14 @@ public class Main {
                     System.out.println("Error: Invalid command.");
             }
 
+        } catch (NumberFormatException e) {
+
+            // Handle invalid numbers
+            System.out.println("Error: Key and value must be integers.");
+
         } catch (IOException e) {
 
-            // Display file-related errors
+            // Handle file-related errors
             System.out.println("Error: " + e.getMessage());
         }
     }
