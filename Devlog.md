@@ -145,3 +145,24 @@ My goal for this session is to implement the load command, which will read key/v
 I plan to use BufferedReader to read the CSV file line by line and reuse the existing insertion method. This will allow the program to process large CSV files without loading the entire file into memory.
 
 I also plan to test valid CSV files, missing files, invalid data, and loading multiple key/value pairs into an index file.
+
+### End of Session
+
+Date: December 10, 2026
+Time: 11:02 PM
+
+During this session, I implemented the load command in Main.java. I used BufferedReader and FileReader to read CSV files one line at a time.
+
+I reused the existing B-Tree insertion method to insert each key/value pair instead of creating a separate insertion algorithm.
+
+I implemented error handling for missing CSV files, missing index files, invalid CSV formats, invalid integers, and missing command-line arguments.
+
+I used the printf command to generate a small CSV file containing five unsorted key/value pairs. I successfully loaded the file and verified all five values using the search command.
+
+I also used a Bash loop to generate a CSV file containing 1,000 key/value pairs. I used output redirection to save the data and the wc command to verify the number of lines.
+
+The program successfully loaded all 1,000 pairs, and I verified several keys throughout the B-Tree using the search command.
+
+During this session, I learned how to process large CSV files efficiently without loading the entire file into memory. All the load tests passed successfully.
+
+In the next session, I plan to implement the print and extract commands.
