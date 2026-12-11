@@ -1,0 +1,5 @@
+*.class
+*.idx
+out/
+bin/
+.vscode/
