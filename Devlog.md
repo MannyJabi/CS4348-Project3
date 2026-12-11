@@ -132,3 +132,16 @@ I tested nonexistent keys, missing files, invalid integers, missing arguments, a
 During this session, I learned how to navigate a B-Tree using child pointers without loading the entire tree into memory.
 
 In the next session, I plan to implement the load command to read key/value pairs from a CSV file and insert them into the B-Tree.
+
+## Session 6
+
+### Beginning of Session
+
+Date: December 10, 2026
+Time: 10:55 PM
+
+My goal for this session is to implement the load command, which will read key/value pairs from a CSV file and insert them into an existing B-Tree index file.
+
+I plan to use BufferedReader to read the CSV file line by line and reuse the existing insertion method. This will allow the program to process large CSV files without loading the entire file into memory.
+
+I also plan to test valid CSV files, missing files, invalid data, and loading multiple key/value pairs into an index file.
